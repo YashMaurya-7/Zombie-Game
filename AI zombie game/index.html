@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI Zombie Survival</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="app">
+    <header class="topbar">
+      <div>
+        <p class="eyebrow">AI MINI PROJECT</p>
+        <h1>🧟 AI Zombie Survival</h1>
+        <p class="subtitle">Collect the energy cores. Reach the extraction point. Don't get caught.</p>
+      </div>
+      <div class="status-pill"><span class="pulse"></span> AI SIMULATION ACTIVE</div>
+    </header>
+
+    <section class="game-layout">
+      <div class="board-panel">
+        <div class="board-heading">
+          <div><span class="section-label">THE CITY</span><h2>Survival Grid</h2></div>
+          <div class="legend">
+            <span><i class="legend-player"></i>You</span>
+            <span><i class="legend-zombie"></i>Zombie</span>
+            <span><i class="legend-core"></i>Core</span>
+            <span><i class="legend-exit"></i>Exit</span>
+          </div>
+        </div>
+        <div id="board" class="board" role="grid" aria-label="Game map"></div>
+        <div class="mobile-controls">
+          <button data-move="up" aria-label="Move up">▲</button>
+          <div><button data-move="left" aria-label="Move left">◀</button><button data-move="down" aria-label="Move down">▼</button><button data-move="right" aria-label="Move right">▶</button></div>
+        </div>
+        <div class="board-footer">
+          <span>Move with <kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> or arrow keys</span>
+          <span id="turn-label">TURN 0</span>
+        </div>
+      </div>
+
+      <aside class="sidebar">
+        <section class="panel objective">
+          <span class="section-label">MISSION OBJECTIVE</span>
+          <h2>Find a way out.</h2>
+          <p>Collect all <strong>3 energy cores</strong>, then reach the green extraction tile. Zombies move after every step you take.</p>
+          <div class="core-progress"><div class="progress-track"><div id="progress-fill"></div></div><strong id="core-count">0 / 3</strong></div>
+        </section>
+
+        <section class="panel">
+          <span class="section-label">AI PATHFINDING</span>
+          <h2>Zombie brain</h2>
+          <label for="algorithm">Choose search algorithm</label>
+          <select id="algorithm">
+            <option value="bfs">BFS — Breadth-First Search</option>
+            <option value="dfs">DFS — Depth-First Search</option>
+            <option value="astar">A* — A-Star Search</option>
+          </select>
+          <p class="hint" id="algorithm-info">BFS explores level by level and finds a shortest path in an unweighted grid.</p>
+          <div class="ai-stats">
+            <div><span>Nodes explored</span><strong id="nodes">0</strong></div>
+            <div><span>Path length</span><strong id="path-length">—</strong></div>
+            <div><span>AI decision</span><strong id="ai-state">Waiting</strong></div>
+          </div>
+        </section>
+
+        <section class="panel stats-panel">
+          <span class="section-label">SURVIVAL STATS</span>
+          <div class="stat-row"><span>Turns survived</span><strong id="turns">0</strong></div>
+          <div class="stat-row"><span>Zombie distance</span><strong id="distance">—</strong></div>
+          <div class="stat-row"><span>Health</span><strong id="health">♥ ♥ ♥</strong></div>
+        </section>
+
+        <section class="panel controls-panel">
+          <button id="restart" class="primary-btn">↻ Restart mission</button>
+          <button id="hint" class="secondary-btn">Show AI's next path</button>
+          <p class="hint">Tip: Walls block movement. Use corners and corridors to make the zombies take longer routes.</p>
+        </section>
+      </aside>
+    </section>
+    <footer>Built for an Artificial Intelligence Mini Project · BFS · DFS · A*</footer>
+  </main>
+
+  <div id="overlay" class="overlay hidden">
+    <div class="result-card">
+      <div id="result-icon" class="result-icon">🏆</div>
+      <p class="eyebrow">MISSION REPORT</p>
+      <h2 id="result-title">Mission complete!</h2>
+      <p id="result-message"></p>
+      <button id="play-again" class="primary-btn">Play again</button>
+    </div>
+  </div>
+  <script src="script.js"></script>
+</body>
+</html>
